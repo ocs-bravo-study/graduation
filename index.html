@@ -10,8 +10,10 @@
 <title>OCS Graduation · Bravo Company · Class 001-27</title>
 <link rel="icon" type="image/png" href="img/crest.png">
 <link rel="apple-touch-icon" href="img/crest.png">
+<link rel="preload" href="fonts/LibreBaskerville-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PinyonScript.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/cadre.png" as="image">
 <script>document.documentElement.className = 'js';</script>
 <style>
   /* Fonts (SIL Open Font License, see fonts/OFL.txt) */
@@ -34,9 +36,10 @@
     --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a8842f'/%3E%3Cstop offset='.5' stop-color='%23fbecbd'/%3E%3Cstop offset='1' stop-color='%23b8913f'/%3E%3C/linearGradient%3E%3Cpath d='M5 0L10 5 5 10 0 5z' fill='url(%23g)'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
-  html { background: #050505; -webkit-text-size-adjust: 100%; }
+  html { background: #050505; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { margin: 0; color: var(--ink); font: 400 16.5px/1.75 var(--text); -webkit-font-smoothing: antialiased;
     background: radial-gradient(120% 50% at 50% 0%, #16140f 0%, #050505 75%) no-repeat, #050505; }
+  a { color: inherit; }
   .caps { font-family: var(--caps); font-weight: 500; font-size: 12.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin: 0 -.28em 0 0; }
   .italic { font-family: var(--accent); font-style: italic; font-weight: 500; }
 
@@ -44,8 +47,8 @@
   .foil { background: var(--foil); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 9s ease-in-out infinite alternate; }
   @keyframes sheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 
-  /* Black cotton card, gilded edge, a foil frame and a hairline frame (same suite as the formal) */
-  .suite { max-width: 580px; margin: 0 auto; padding: 14px 12px 0; }
+  /* The suite: black cotton cards, gilded edges, a foil frame and a hairline frame (same as the formal) */
+  .suite { max-width: 580px; margin: 0 auto; padding: 14px 12px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .card { position: relative; padding: 60px 32px 54px; text-align: center;
     background: var(--grain), radial-gradient(130% 55% at 50% 0%, #1d1b17 0%, #131210 60%, #0f0e0c 100%);
     border: 1px solid #6f5a2a; box-shadow: 0 24px 48px rgba(0, 0, 0, .75), 0 3px 8px rgba(0, 0, 0, .5); }
@@ -55,6 +58,7 @@
   .corners { position: absolute; inset: 6px; pointer-events: none;
     background: var(--diamond) top left / 11px no-repeat, var(--diamond) top right / 11px no-repeat,
                 var(--diamond) bottom left / 11px no-repeat, var(--diamond) bottom right / 11px no-repeat; }
+  section.card { scroll-margin-top: 58px; }
 
   .orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px auto 30px; }
   .orn::before, .orn::after { content: ""; width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
@@ -69,25 +73,41 @@
     -webkit-mask: url(img/bravo-mask.png) center / contain no-repeat; mask: url(img/bravo-mask.png) center / contain no-repeat;
     animation: glint 8s ease-in-out 2.4s infinite; }
   @keyframes glint { 0% { background-position: -160% 0, 30% 0; } 16%, 100% { background-position: 260% 0, 30% 0; } }
-  .cover h1 { font: 400 clamp(64px, 19vw, 88px)/1.2 var(--script); margin: 2px -20px 6px; padding: 0 20px; }
+  .cover h1 { font: 400 clamp(64px, 19vw, 88px)/1.2 var(--script); margin: 2px -20px 0; padding: 0 20px; }
+  .cover .ceremony { font-size: 24px; color: var(--soft); margin: -10px 0 14px; }
   .host { font-weight: 600; font-size: 13.5px; line-height: 2.1; color: var(--ink); }
   .when { font-size: 23px; line-height: 1.45; color: var(--soft); margin: 0; text-wrap: balance; }
   .when .nw { white-space: nowrap; }
-  .where { margin: 22px 0 0; }
-  .where .venue { display: block; font: 600 14px/1.6 var(--caps); letter-spacing: .2em; margin: 0 -.2em 0 0; color: var(--ink); }
-  .soon { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); font-size: 19px; line-height: 1.45; color: var(--soft); text-wrap: balance; }
+  .where { margin: 22px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--soft); }
+  .where .venue { display: block; font: 600 14px/1.6 var(--caps); letter-spacing: .2em; margin: 0 -.2em 4px 0; color: var(--ink); }
+  .program { margin-top: 30px; }
+  .program .caps { font-size: 11px; margin-bottom: 10px; }
+  .program a { display: block; text-decoration: none; padding: 8px 0; font: 500 16px/1.4 var(--caps); letter-spacing: .08em; color: var(--ink); }
+  .program a i { display: block; font-style: normal; font-size: 11px; letter-spacing: .24em; color: var(--gold); margin-bottom: 2px; }
 
-  /* Cover intro: the emblem is stamped, "Graduation" is written in, the rest rises in turn */
+  /* Pixel cadre: one canvas per person, drawn from img/cadre.png (see the script) */
+  canvas.px { display: block; width: 55px; height: 79px; image-rendering: pixelated; }
+  .formation { position: relative; width: 300px; max-width: 100%; height: 104px; margin: 30px auto 0; display: block; text-decoration: none; }
+  .formation::after { content: ""; position: absolute; left: -8px; right: -8px; bottom: 2px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent); }
+  .formation canvas { position: absolute; }
+  .formation .back { top: 0; left: calc((100% - 55px) * (var(--i) + .5) / 4.5); }
+  .formation .front { top: 22px; left: calc((100% - 55px) * var(--i) / 4.5); z-index: 1; }
+  .cover .i7 { min-width: 0; }
+  .formation-cap { margin: 12px 0 0; font-size: 10.5px; letter-spacing: .3em; }
+
+  /* Cover intro: the emblem is stamped, "Graduation" is written in, the rest rises in turn, then the cadre fall in */
   .js .cover.pending > :not(.corners) { opacity: 0; }
   .cover.play .i0 { animation: stamp 1.2s cubic-bezier(.2, .8, .2, 1) both; }
-  .cover.play .i1, .cover.play .i3, .cover.play .i5, .cover.play .i6, .cover.play .i7 { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .cover.play .i1, .cover.play .i3, .cover.play .i5, .cover.play .i6, .cover.play .i8 { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
   .cover.play .i1 { animation-delay: .55s; }
   .cover.play .i2 { animation: write 1.35s cubic-bezier(.55, 0, .3, 1) .75s both, sheen 9s ease-in-out 2.2s infinite alternate; }
   .cover.play .i3 { animation-delay: 1.45s; }
   .cover.play .i4 { animation: draw .8s cubic-bezier(.2, .7, .2, 1) 1.65s both; }
   .cover.play .i5 { animation-delay: 1.85s; }
   .cover.play .i6 { animation-delay: 2.05s; }
-  .cover.play .i7 { animation-delay: 2.45s; }
+  .cover.play .i7 canvas { animation: fallin .42s steps(3, end) both; animation-delay: calc(2.4s + var(--n) * .11s); }
+  .cover.play .i8 { animation-delay: 3.5s; }
+  .cover.play .formation-cap { animation: rise .9s cubic-bezier(.2, .7, .2, 1) 3.4s both; }
   @keyframes stamp {
     0% { opacity: 0; transform: scale(1.14); filter: blur(6px) drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); }
     60% { opacity: 1; transform: scale(.98); filter: blur(0) drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); }
@@ -95,18 +115,120 @@
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes write { from { opacity: 1; clip-path: inset(-30% 100% -30% 0); } to { opacity: 1; clip-path: inset(-30% 0 -30% 0); } }
   @keyframes draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+  @keyframes fallin { 0% { opacity: 0; transform: translateY(-12px); } 1% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  .js .cover.pending .i7 canvas, .js .cover.play .i7 canvas { opacity: 0; }
+  .cover.play .i7 { opacity: 1; }
+
+  /* Cards rise into place as they scroll into view */
+  .js section.card { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .js section.card.in { opacity: 1; transform: none; }
+
+  /* Section heads */
+  .num { font: 500 12px var(--caps); letter-spacing: .4em; margin: 0 -.4em 12px 0; color: var(--gold); }
+  h2 { font: 500 clamp(19px, 5.6vw, 25px)/1.35 var(--caps); letter-spacing: .1em; margin: 0 -.1em 0 0; color: var(--gold); text-wrap: balance; }
+  h2 .pre { display: block; font-size: .62em; letter-spacing: .3em; margin-right: -.3em; }
+  h3.group { font: 600 11px/1.5 var(--caps); letter-spacing: .3em; margin: 34px -.3em 14px 0; color: var(--gold); }
+  h3.group:first-of-type { margin-top: 0; }
+
+  /* Sequence of events */
+  .events { list-style: none; margin: 0; padding: 0; }
+  .events li + li::before { content: ""; display: block; width: 36px; height: 1px; background: var(--rule); margin: 16px auto 15px; }
+  .events span { display: block; font: 500 17px/1.5 var(--caps); letter-spacing: .06em; color: var(--ink); }
+  .events .stand { font: italic 500 18px/1.4 var(--accent); letter-spacing: 0; color: var(--soft); margin-top: 2px; }
+  .events li.last span { color: var(--gold); }
+
+  /* Guest speaker */
+  .portrait { width: 152px; height: 190px; margin: 26px auto 20px; padding: 3px; border-radius: 50%; background: var(--foil); box-shadow: 0 8px 22px rgba(0, 0, 0, .6); }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; border-radius: 50%; border: 3px solid #141311; }
+  .rank { font-size: 21px; color: var(--soft); margin: 0; }
+  h3.name { font: 600 23px/1.3 var(--caps); letter-spacing: .1em; margin: 2px -.1em 0 0; color: var(--ink); }
+  .bio { text-align: left; }
+  .bio p { margin: 0 0 1.1em; text-wrap: pretty; }
+  .bio p:first-child::first-letter { font-family: var(--caps); font-weight: 500; float: left; font-size: 3.4em; line-height: .8; margin: .08em .1em 0 0; color: var(--gold); }
+
+  /* Oath */
+  .oath { font-size: min(18.5px, 4.9vw); line-height: 1.95; margin: 0; text-wrap: balance; }
+  .oath .blank { display: inline-block; width: 4.2em; border-bottom: 1px solid var(--gold); transform: translateY(-.25em); }
+  .oath .amen { display: block; margin-top: 22px; font: 600 15px/1.6 var(--caps); letter-spacing: .2em; color: var(--gold); }
+
+  /* Cadre: pixel figure over a name plate */
+  .crew { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; }
+  .who { width: 96px; display: flex; flex-direction: column; align-items: center; }
+  .who canvas { margin-bottom: 8px; }
+  .who .rk { font: 600 10.5px/1.4 var(--caps); letter-spacing: .2em; margin-right: -.2em; color: var(--gold); }
+  .who .nm { font: 500 13.5px/1.35 var(--caps); letter-spacing: .04em; color: var(--ink); text-wrap: balance; }
+  .who.wide { width: auto; }
+
+  /* Honors */
+  .honors { list-style: none; margin: 0; padding: 0; }
+  .honors li + li::before { content: ""; display: block; width: 5px; height: 5px; margin: 22px auto 24px; transform: rotate(45deg); background: var(--gold); opacity: .8; }
+  .honors .award { display: block; font: 600 11px/1.6 var(--caps); letter-spacing: .24em; margin-right: -.24em; color: var(--gold); text-wrap: balance; }
+  .honors .to { display: block; font: 600 18.5px/1.4 var(--caps); letter-spacing: .05em; color: var(--ink); margin-top: 6px; }
+  .honors canvas { margin: 10px auto 2px; }
+  .council { list-style: none; margin: 0; padding: 0; }
+  .council li { padding: 7px 0; }
+  .council .role { display: block; font: 600 10.5px/1.5 var(--caps); letter-spacing: .24em; margin-right: -.24em; color: var(--gold); }
+  .council .nm { display: block; font-size: 16px; }
+
+  /* Graduates */
+  .find { display: block; width: 100%; max-width: 320px; margin: 0 auto 26px; padding: 11px 16px; font: 15px var(--text); color: var(--ink);
+    background: #0b0a09; border: 1px solid #6f5a2a; border-radius: 0; outline: none; -webkit-appearance: none; appearance: none; }
+  .find:focus { border-color: var(--gold); }
+  .find::placeholder { color: #9c927e; font-style: italic; }
+  .grads { text-align: left; columns: 2 220px; column-gap: 26px; }
+  .grads section { break-inside: avoid; margin-bottom: 18px; }
+  .grads h4 { font: 600 13px/1 var(--caps); color: var(--gold); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); letter-spacing: .2em; }
+  .grads ul { list-style: none; margin: 0; padding: 0; }
+  .grads li { font-size: 15.5px; line-height: 1.55; padding: 2px 0; }
+  .grads li .r { font: 600 10px var(--caps); letter-spacing: .12em; color: var(--gold); margin-right: 7px; }
+  .grads [hidden] { display: none; }
+  .none { color: var(--soft); font-style: italic; margin: 0; }
+  .note { margin: 18px 0 0; font-size: 18px; color: var(--soft); }
+
+  /* Songs */
+  .verses { font-size: min(21px, 5.2vw); line-height: 1.65; color: var(--ink); }
+  .verses p { margin: 0; }
+  .verses p + p::before { content: ""; display: block; width: 5px; height: 5px; margin: 18px auto 20px; transform: rotate(45deg); background: var(--gold); opacity: .8; }
+  .verses.army { font-size: min(19px, 4.7vw); }
 
   footer { text-align: center; padding: 46px 20px calc(56px + env(safe-area-inset-bottom)); }
   footer .crest { width: 30px; height: 30px; margin: 0 auto 14px; background: var(--foil);
     -webkit-mask: url(img/crest-mask.png) center / contain no-repeat; mask: url(img/crest-mask.png) center / contain no-repeat; }
   footer .caps { font-size: 10.5px; opacity: .85; }
 
+  /* Section bar: shows once the cover has scrolled away; scrolls sideways on phones */
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none;
+    padding: calc(15px + env(safe-area-inset-top)) 18px 14px;
+    background: rgba(8, 8, 7, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(220, 191, 110, .22);
+    transition: transform .35s ease; }
+  .bar::-webkit-scrollbar { display: none; }
+  .bar a:first-child { margin-left: auto; }
+  .bar a:last-child { margin-right: auto; }
+  .js .bar { transform: translateY(-105%); }
+  .js .bar.show { transform: none; }
+  .bar a { text-decoration: none; font: 600 10.5px var(--caps); letter-spacing: .18em; color: #b9ae95; white-space: nowrap; transition: color .2s; }
+  .bar a.on { color: var(--gold); }
+
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .foil, .emblem { animation: none; }
+    .js section.card { opacity: 1; transform: none; transition: none; }
+    .js .cover.play .i7 canvas { opacity: 1; animation: none; }
   }
 </style>
 </head>
 <body>
+
+<nav class="bar" id="bar" aria-label="Sections">
+  <a href="#events">Events</a>
+  <a href="#speaker">Speaker</a>
+  <a href="#oath">Oath</a>
+  <a href="#cadre">Cadre</a>
+  <a href="#honors">Honors</a>
+  <a href="#graduates">Graduates</a>
+  <a href="#alma-mater">Alma Mater</a>
+  <a href="#army-song">Army Song</a>
+</nav>
 
 <main class="suite">
 
@@ -115,12 +237,347 @@
     <div class="emblem-wrap i0"><div class="emblem" role="img" aria-label="Bravo Company 3-11th emblem: Battle Hard... Battle Ready"></div></div>
     <p class="caps i1">Officer Candidate School</p>
     <h1 class="foil i2">Graduation</h1>
-    <p class="caps host i3">Bravo Company<br>Class 001-27</p>
+    <p class="ceremony italic i3">Ceremony</p>
+    <p class="caps host i3">3-11 Infantry Battalion<br>Bravo Company · Class 001-27</p>
     <div class="orn i4" aria-hidden="true"><i></i></div>
     <p class="when italic i5">Friday<br>the eighteenth of December<br>two thousand twenty-six<br>at half past eleven <span class="nw">in the morning</span></p>
-    <p class="where i6"><span class="venue">Building 4</span></p>
-    <p class="soon italic i7">The full program will follow on this page.</p>
+    <p class="where i6"><span class="venue">Marshall Auditorium</span>Building 4<br>Fort Benning, Georgia</p>
+    <div class="i7">
+    <a class="formation" href="#cadre" aria-label="The cadre of Bravo Company">
+      <canvas class="px back" data-k="padilla" style="--i:0;--n:5"></canvas>
+      <canvas class="px back" data-k="campbell" style="--i:1;--n:6"></canvas>
+      <canvas class="px back" data-k="keith" style="--i:2;--n:7"></canvas>
+      <canvas class="px back" data-k="capps" style="--i:3;--n:8"></canvas>
+      <canvas class="px back" data-k="tyree" style="--i:4;--n:9"></canvas>
+      <canvas class="px front" data-k="hager" style="--i:0;--n:0"></canvas>
+      <canvas class="px front" data-k="shiu" style="--i:1;--n:1"></canvas>
+      <canvas class="px front" data-k="lux" style="--i:2;--n:2"></canvas>
+      <canvas class="px front" data-k="kuhns" style="--i:3;--n:3"></canvas>
+      <canvas class="px front" data-k="mckinley" style="--i:4;--n:4"></canvas>
+    </a>
+    <p class="caps formation-cap">Your Cadre</p>
+    </div>
+    <nav class="program i8" aria-label="Program">
+      <p class="caps">The Program</p>
+      <a href="#events"><i>I</i>Sequence of Events</a>
+      <a href="#speaker"><i>II</i>Guest Speaker</a>
+      <a href="#oath"><i>III</i>Oath of Commissioned Officers</a>
+      <a href="#cadre"><i>IV</i>Cadre</a>
+      <a href="#honors"><i>V</i>Honors</a>
+      <a href="#graduates"><i>VI</i>Graduates</a>
+      <a href="#alma-mater"><i>VII</i>The OCS Alma Mater</a>
+      <a href="#army-song"><i>VIII</i>The Army Song</a>
+    </nav>
   </header>
+
+  <section class="card" id="events">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">I</p>
+    <h2>Sequence of Events</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <ol class="events">
+      <li><span>Invocation</span><span class="stand">Please stand</span></li>
+      <li><span>National Anthem</span><span class="stand">Please stand</span></li>
+      <li><span>Opening Remarks</span></li>
+      <li><span>Guest Speaker</span></li>
+      <li><span>Oath of Office</span></li>
+      <li><span>Closing Remarks</span></li>
+      <li><span>OCS Alma Mater</span><span class="stand">Please stand</span></li>
+      <li><span>Army Song</span><span class="stand">Please stand</span></li>
+      <li class="last"><span>Silver Dollar Salute</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="speaker">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">II</p>
+    <h2>Guest Speaker</h2>
+    <figure class="portrait"><img src="img/newbauer.jpg" alt="Colonel Robert J. Newbauer" width="468" height="617"></figure>
+    <p class="rank italic">Colonel</p>
+    <h3 class="name">Robert J. Newbauer</h3>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <div class="bio">
+      <p>COL Robert J. Newbauer is the current Commandant, U.S. Army Engineer School in Fort Leonard Wood, Missouri. Prior to assuming this position, he served most recently as the Commander, U.S. Army Corps of Engineers, Omaha District.</p>
+      <p>Newbauer received his commission in the U.S. Army in May 2000. He graduated from the United States Military Academy at West Point, New York, with a bachelor’s degree in civil engineering. After completing the Engineer Officer Basic Course, his first assignment was to the U.S. Army Dive Company at Fort Eustis, Virginia, where he served as a dive platoon leader and company executive officer from 2001-2004.</p>
+      <p>Prior to serving in Omaha, Newbauer graduated from the George C. Marshall Center for European Security Studies in Garmisch-Partenkirchen, Germany. Before that, he commanded the 40th Brigade Engineer Battalion, 2nd Armored Brigade Combat Team, 1st Armored Division at Fort Bliss, Texas.</p>
+      <p>Additionally, Newbauer’s recent past assignments include military assistant to the Supreme Allied Commander Europe, U.S. European Command in Mons, Belgium and Deputy District Commander, Louisville District, U.S. Army Corps of Engineers. He also served as an observer, controller, trainer at the Joint Multinational Readiness Center in Hohenfels, Germany. He has deployed numerous times to Iraq and Afghanistan. Additionally, Newbauer has extensive time on the European continent working and training alongside allies and partners.</p>
+      <p>His military education includes the U.S. Army Engineer Officer Advanced and Basic Courses, the Basic and Salvage Diving Officer Course, and the Joint Forces Staff College in Norfolk, Virginia. Newbauer holds a master’s degree in engineering management from Old Dominion University in Norfolk, Virginia, a master’s degree in geological engineering from the Missouri University of Science and Technology and a master’s degree in operational art and science from the Air Command and Staff College from Air University, Maxwell Air Force Base, Alabama. He is a registered Professional Engineer in the State of Alabama.</p>
+      <p>Newbauer’s awards and decorations include the Bronze Star, Meritorious Service Medal, Iraqi Campaign Medal, Afghanistan Campaign Medal, NATO Medal, Sapper Tab, Airborne Badge, Air Assault Badge and Diving Officer Badge.</p>
+    </div>
+  </section>
+
+  <section class="card" id="oath">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">III</p>
+    <h2><span class="pre">Oath of</span>Commissioned Officers</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <p class="oath">I, <span class="blank" aria-label="name"></span>, do solemnly swear/affirm that I will support and defend the Constitution of the United States of America against all enemies, foreign and domestic, that I will bear true faith and allegiance to the same; that I will take this obligation freely, without any mental reservation or purpose of evasion; and that I will well and faithfully discharge the duties of the office on which I am about to enter.<span class="amen">So help me God.</span></p>
+  </section>
+
+  <section class="card" id="cadre">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">IV</p>
+    <h2>Cadre</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <h3 class="group">Company Commander</h3>
+    <div class="crew"><div class="who"><canvas class="px" data-k="lux"></canvas><span class="rk">CPT</span><span class="nm">Sabrina N. Lux</span></div></div>
+    <h3 class="group">First Sergeant</h3>
+    <div class="crew"><div class="who"><canvas class="px" data-k="kuhns"></canvas><span class="rk">1SG</span><span class="nm">Alicia S. Kuhns</span></div></div>
+    <h3 class="group">Senior Trainer</h3>
+    <div class="crew"><div class="who wide"><span class="rk">SFC</span><span class="nm">Astin Rogers</span></div></div>
+    <h3 class="group">First Platoon</h3>
+    <div class="crew">
+      <div class="who"><canvas class="px" data-k="hager"></canvas><span class="rk">1LT</span><span class="nm">Jude Hagerman</span></div>
+      <div class="who"><canvas class="px" data-k="padilla"></canvas><span class="rk">SFC</span><span class="nm">Lester Padilla</span></div>
+      <div class="who"><canvas class="px" data-k="campbell"></canvas><span class="rk">SSG</span><span class="nm">Kevin Campbell</span></div>
+    </div>
+    <h3 class="group">Second Platoon</h3>
+    <div class="crew">
+      <div class="who"><canvas class="px" data-k="shiu"></canvas><span class="rk">CPT</span><span class="nm">William Shiu</span></div>
+      <div class="who"><canvas class="px" data-k="keith"></canvas><span class="rk">SSG</span><span class="nm">Jacqueline Keith</span></div>
+    </div>
+    <h3 class="group">Third Platoon</h3>
+    <div class="crew">
+      <div class="who"><canvas class="px" data-k="mckinley"></canvas><span class="rk">CPT</span><span class="nm">Deandre McKinley</span></div>
+      <div class="who"><canvas class="px" data-k="capps"></canvas><span class="rk">SSG</span><span class="nm">Aaron Capps</span></div>
+      <div class="who"><canvas class="px" data-k="tyree"></canvas><span class="rk">SSG</span><span class="nm">Joseph Tyree</span></div>
+    </div>
+    <h3 class="group">Training Technician</h3>
+    <div class="crew"><div class="who wide"><span class="rk">Mr.</span><span class="nm">Jim Davis</span></div></div>
+    <h3 class="group">Civilian of the Cycle</h3>
+    <div class="crew"><div class="who wide"><span class="rk">Mrs.</span><span class="nm">Harper Anis-Chez</span></div></div>
+  </section>
+
+  <section class="card" id="honors">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">V</p>
+    <h2>Honors</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <ul class="honors">
+      <li><span class="award">Cadre of the Cycle</span><canvas class="px" data-k="capps"></canvas><span class="to">SSG Aaron Capps</span></li>
+      <li><span class="award">Distinguished Honor Graduate</span><span class="to">2LT Tahchee Lordet</span></li>
+      <li><span class="award">Distinguished Leadership Graduate</span><span class="to">2LT Matthew Dillon</span></li>
+      <li><span class="award">Hal &amp; Julia Moore Distinguished Character Award</span><span class="to">2LT Satorri Hines</span></li>
+      <li><span class="award">Distinguished Physical Fitness Graduate (Female)</span><span class="to">2LT Melanie Calvert</span></li>
+      <li><span class="award">Distinguished Physical Fitness Graduate (Male)</span><span class="to">2LT Tahchee Lordet</span></li>
+    </ul>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <h3 class="group" style="margin-top:0">Student Council</h3>
+    <ul class="council">
+<!--COUNCIL-->
+      <li><span class="role">President</span><span class="nm">2LT Lefort, Luke</span></li>
+      <li><span class="role">Vice President</span><span class="nm">2LT Andrews, William</span></li>
+      <li><span class="role">Secretary</span><span class="nm">2LT Semenchuk, Chelsea</span></li>
+      <li><span class="role">Treasurer</span><span class="nm">2LT Lee, Christina</span></li>
+      <li><span class="role">Treasurer</span><span class="nm">2LT Pottenger, Will</span></li>
+      <li><span class="role">Photographer</span><span class="nm">2LT Warshaw, Christian</span></li>
+      <li><span class="role">Photographer</span><span class="nm">2LT Osi Bowale, Ade Tokunbo</span></li>
+<!--/COUNCIL-->
+    </ul>
+  </section>
+
+  <section class="card" id="graduates">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">VI</p>
+    <h2>Graduates</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <input class="find" id="find" type="search" placeholder="Find a graduate" aria-label="Find a graduate" autocomplete="off" spellcheck="false">
+    <div class="grads" id="grads">
+<!--GRADUATES-->
+      <section><h4>A</h4><ul>
+        <li><span class="r">2LT</span>Adams, Jason</li>
+        <li><span class="r">2LT</span>Andrews, William</li>
+        <li><span class="r">2LT</span>Aradillas, Terriza</li>
+        <li><span class="r">2LT</span>Arunachalam, Anurag</li>
+        <li><span class="r">2LT</span>Ayornu, Siraji</li>
+      </ul></section>
+      <section><h4>B</h4><ul>
+        <li><span class="r">2LT</span>Bagchi, Devraj</li>
+        <li><span class="r">2LT</span>Baker, Patrick</li>
+        <li><span class="r">2LT</span>Blake, Khirely</li>
+        <li><span class="r">2LT</span>Bloch, Peter</li>
+        <li><span class="r">2LT</span>Bohara, Jalendra</li>
+        <li><span class="r">2LT</span>Bowie III, Gerald</li>
+        <li><span class="r">2LT</span>Brannon, Jarvis</li>
+        <li><span class="r">2LT</span>Bryant, Tiana</li>
+      </ul></section>
+      <section><h4>C</h4><ul>
+        <li><span class="r">2LT</span>Calvert, Melanie</li>
+        <li><span class="r">2LT</span>Carrillo, Luis</li>
+        <li><span class="r">2LT</span>Carrero, Rafael</li>
+        <li><span class="r">2LT</span>Carter, Nia</li>
+        <li><span class="r">2LT</span>Casares, Kyla</li>
+        <li><span class="r">2LT</span>Chan, Ka Ho</li>
+        <li><span class="r">2LT</span>Cheung, Daniel</li>
+        <li><span class="r">2LT</span>Choe, Jax</li>
+        <li><span class="r">2LT</span>Ciarletta, Nicholas</li>
+        <li><span class="r">2LT</span>Coker, Lukas</li>
+        <li><span class="r">2LT</span>Contreras Acosta, Fernando</li>
+        <li><span class="r">2LT</span>Correra, Juan</li>
+        <li><span class="r">2LT</span>Cortes, Francisco</li>
+        <li><span class="r">2LT</span>Cruz, Justin</li>
+      </ul></section>
+      <section><h4>D</h4><ul>
+        <li><span class="r">2LT</span>D' Alessandro, Samantha</li>
+        <li><span class="r">2LT</span>DaSilva, Jasmine</li>
+        <li><span class="r">2LT</span>Delgadillo, Enperatriz</li>
+        <li><span class="r">2LT</span>Di Nicola, Vincent</li>
+        <li><span class="r">2LT</span>Dillon, Matthew</li>
+        <li><span class="r">2LT</span>Duffy, Deirdre</li>
+        <li><span class="r">2LT</span>Durflinger, Jonathan</li>
+      </ul></section>
+      <section><h4>F</h4><ul>
+        <li><span class="r">2LT</span>Flinner, Zak</li>
+        <li><span class="r">2LT</span>French, Halle</li>
+      </ul></section>
+      <section><h4>G</h4><ul>
+        <li><span class="r">2LT</span>Geider, Eric</li>
+        <li><span class="r">2LT</span>Gilpatrick, Devin</li>
+        <li><span class="r">2LT</span>Gonzalez, Alejandria</li>
+        <li><span class="r">2LT</span>Grabowski, Joseph</li>
+        <li><span class="r">2LT</span>Guardado, Carissa</li>
+        <li><span class="r">2LT</span>Guest, Owen</li>
+      </ul></section>
+      <section><h4>H</h4><ul>
+        <li><span class="r">2LT</span>Halverson, Michael</li>
+        <li><span class="r">2LT</span>Hamilton, Weston</li>
+        <li><span class="r">2LT</span>Hamlin, Alyssa</li>
+        <li><span class="r">2LT</span>Hays, Gage</li>
+        <li><span class="r">2LT</span>Hines, Satorri</li>
+        <li><span class="r">2LT</span>Hong, Lee</li>
+        <li><span class="r">2LT</span>Hunter, Miyah</li>
+        <li><span class="r">2LT</span>Hurtado, Alejandro</li>
+      </ul></section>
+      <section><h4>J</h4><ul>
+        <li><span class="r">2LT</span>Jakle, Thomas</li>
+        <li><span class="r">2LT</span>Jiminez Lopez, Brenda</li>
+        <li><span class="r">2LT</span>Johnson, Maranda</li>
+      </ul></section>
+      <section><h4>K</h4><ul>
+        <li><span class="r">2LT</span>Kaur, Ravleen</li>
+        <li><span class="r">2LT</span>Kessler, Samantha</li>
+        <li><span class="r">2LT</span>Kim, Audrey</li>
+        <li><span class="r">2LT</span>Kurtz-Reily</li>
+      </ul></section>
+      <section><h4>L</h4><ul>
+        <li><span class="r">2LT</span>Laguna, Yadier</li>
+        <li><span class="r">2LT</span>Land, Victoria</li>
+        <li><span class="r">2LT</span>Lee, Chris</li>
+        <li><span class="r">2LT</span>Lefort, Luke</li>
+        <li><span class="r">2LT</span>Lessard, Reilly</li>
+        <li><span class="r">2LT</span>Lima, Izzy</li>
+        <li><span class="r">2LT</span>Lindsey, Christopher</li>
+        <li><span class="r">2LT</span>Lordet, Tahchee</li>
+      </ul></section>
+      <section><h4>M</h4><ul>
+        <li><span class="r">2LT</span>Mariscal, Alejandro</li>
+        <li><span class="r">2LT</span>Martin, James</li>
+        <li><span class="r">2LT</span>Marzette, Cameron</li>
+        <li><span class="r">2LT</span>Maxwell, Samuel</li>
+        <li><span class="r">2LT</span>Mayeda, Tyler</li>
+        <li><span class="r">2LT</span>Maynard, Randy</li>
+        <li><span class="r">2LT</span>Meyer, Dallas</li>
+        <li><span class="r">2LT</span>Miller, Noah</li>
+        <li><span class="r">2LT</span>Moore, Jack</li>
+        <li><span class="r">2LT</span>Moore, Rachel</li>
+      </ul></section>
+      <section><h4>N</h4><ul>
+        <li><span class="r">2LT</span>Nedd, Eon</li>
+        <li><span class="r">2LT</span>Nikolas, Syril</li>
+        <li><span class="r">2LT</span>Nouki, Annie</li>
+        <li><span class="r">2LT</span>Nozicka, Sam</li>
+        <li><span class="r">2LT</span>Nunley, Riley</li>
+      </ul></section>
+      <section><h4>P</h4><ul>
+        <li><span class="r">2LT</span>Page, Austin</li>
+        <li><span class="r">2LT</span>Plesscher, William</li>
+        <li><span class="r">2LT</span>Pottenger, Will</li>
+        <li><span class="r">2LT</span>Puchkov, Bogdan</li>
+      </ul></section>
+      <section><h4>Q</h4><ul>
+        <li><span class="r">2LT</span>Quashie, Akeila</li>
+        <li><span class="r">2LT</span>Quinlan, Cross</li>
+      </ul></section>
+      <section><h4>R</h4><ul>
+        <li><span class="r">2LT</span>Raguthu, Lasya</li>
+        <li><span class="r">2LT</span>Rawat, Shreya</li>
+        <li><span class="r">2LT</span>Rodriguez, Kathy</li>
+        <li><span class="r">2LT</span>Rodriguez, Javier</li>
+        <li><span class="r">2LT</span>Rodriguez, Tanner</li>
+        <li><span class="r">2LT</span>Rojo, Crystal</li>
+        <li><span class="r">2LT</span>Roman Amparo, Natanael</li>
+        <li><span class="r">2LT</span>Rouse, Eric</li>
+        <li><span class="r">2LT</span>Ruiz, Leandro</li>
+        <li><span class="r">2LT</span>Rushing, Kyle</li>
+        <li><span class="r">2LT</span>Ryder, Luke</li>
+      </ul></section>
+      <section><h4>S</h4><ul>
+        <li><span class="r">2LT</span>Salas, Gizel</li>
+        <li><span class="r">2LT</span>San Antonio, Isabelle</li>
+        <li><span class="r">2LT</span>Scott, Michael</li>
+        <li><span class="r">2LT</span>Semenchuk, Chelsea</li>
+        <li><span class="r">2LT</span>Simpson, Gabriel</li>
+        <li><span class="r">2LT</span>Sprinkle, Cerissa</li>
+        <li><span class="r">2LT</span>Summerlin, Jessie</li>
+      </ul></section>
+      <section><h4>T</h4><ul>
+        <li><span class="r">2LT</span>Talaverabueno, Irvin</li>
+        <li><span class="r">2LT</span>Tarpenning, Nick</li>
+        <li><span class="r">2LT</span>Taylor, Caius</li>
+        <li><span class="r">2LT</span>Tello, Angel</li>
+        <li><span class="r">2LT</span>Terry, Richard</li>
+        <li><span class="r">2LT</span>Trainer, James</li>
+        <li><span class="r">2LT</span>Tucker, Laeden</li>
+        <li><span class="r">2LT</span>Turner, Katelyn</li>
+      </ul></section>
+      <section><h4>V</h4><ul>
+        <li><span class="r">2LT</span>Valdez, Marcos</li>
+        <li><span class="r">2LT</span>Vallejo-Stock, Paul</li>
+        <li><span class="r">2LT</span>Vick, Dyquashia</li>
+        <li><span class="r">2LT</span>Vidaurri, Dehmen</li>
+        <li><span class="r">2LT</span>Voit, Enrik</li>
+      </ul></section>
+      <section><h4>W</h4><ul>
+        <li><span class="r">2LT</span>Ward, James</li>
+        <li><span class="r">2LT</span>Williams, Caleb</li>
+        <li><span class="r">2LT</span>Winston, Hayden</li>
+      </ul></section>
+      <section><h4>Y</h4><ul>
+        <li><span class="r">2LT</span>Yang, Steve</li>
+      </ul></section>
+      <section><h4>Z</h4><ul>
+        <li><span class="r">2LT</span>Zufan, Charles</li>
+      </ul></section>
+<!--/GRADUATES-->
+    </div>
+    <p class="none" id="none" hidden>No graduate by that name.</p>
+    <p class="note italic">* Denotes Commandant’s List</p>
+  </section>
+
+  <section class="card" id="alma-mater">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">VII</p>
+    <h2><span class="pre">The OCS</span>Alma Mater</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <div class="verses">
+      <p>Far across the Chattahoochee<br>To the Upatoi<br>OCS our Alma Mater<br>Benning’s pride and joy!</p>
+      <p>Forward ever backward never<br>Faithfully we strive<br>To the ports of embarkation<br>Follow me with pride.</p>
+      <p>When it’s time and we are called<br>To guard our country’s might<br>We’ll be there with our heads held high<br>in peacetime and in fight.</p>
+      <p>Yearning ever, failing never<br>To guard the memory<br>The call is clear, we must meet the task<br>For freedom’s never free!</p>
+    </div>
+  </section>
+
+  <section class="card" id="army-song">
+    <span class="corners" aria-hidden="true"></span>
+    <p class="num">VIII</p>
+    <h2><span class="pre">The</span>Army Song</h2>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <div class="verses army">
+      <p>March along, sing our song, with the Army of the free.<br>Count the brave, count the true, who have fought to victory.<br>We’re the Army and proud of our name!<br>We’re the Army and proudly proclaim:</p>
+      <p>First to fight for the right,<br>And to build the Nation’s might,<br>And the Army goes rolling along.<br>Proud of all we have done,<br>Fighting till the battle’s won,<br>And the Army goes rolling along.</p>
+      <p>Then it’s hi! hi! hey!<br>The Army’s on its way.<br>Count off the cadence loud and strong;<br>For where’er we go,<br>You will always know<br>That the Army goes rolling along.</p>
+    </div>
+  </section>
 
 </main>
 
@@ -133,9 +590,64 @@
   const cover = document.getElementById('cover');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const play = () => { cover.classList.remove('pending'); if (!still) cover.classList.add('play'); };
-  if (still) play();
+  if (location.hash || still) play();
   else Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 1200))]).then(play);
   setTimeout(() => cover.classList.remove('pending'), 9000);  // never leave the cover hidden
+
+  const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('section.card').forEach(s => reveal.observe(s));
+
+  // The section bar appears once the cover is out of view, lights the section on screen and keeps that link in view.
+  const bar = document.getElementById('bar'), links = [...bar.querySelectorAll('a')];
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), { threshold: .08 }).observe(cover);
+  const watch = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section.card').forEach(s => watch.observe(s));
+
+  // Pixel cadre (sprites from Pixel_Avatar/cadre.py): sheet columns = body, head, blink, arms in front; rows = person x look A/B.
+  // Each figure bobs its head and blinks now and then; only figures on screen are redrawn.
+  const SHEET = { cw: 55, ch: 79, keys: ['lux', 'kuhns', 'shiu', 'mckinley', 'hager', 'padilla', 'keith', 'capps', 'tyree', 'campbell', 'rager'] };
+  const BOB = [[0, 0], [1, 0], [1, 1], [1, 0], [0, 0], [-1, 0], [-1, 1], [-1, 0]];
+  const sheet = new Image(), figs = [], live = new Set();
+  const see = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+  document.querySelectorAll('canvas.px').forEach((c, n) => {
+    const k = Math.max(1, Math.round(devicePixelRatio || 1));
+    c.width = SHEET.cw * k; c.height = SHEET.ch * k;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    figs.push({ c, g, k, row: SHEET.keys.indexOf(c.dataset.k) * 2, phase: n * 0.41, last: '' });
+    see.observe(c);
+  });
+  const draw = (f, t) => {
+    const [hx, hy] = still ? [0, 0] : BOB[Math.floor((t + f.phase) * 5) % 8];
+    const blink = !still && ((t + f.phase) * 1000) % 3700 < 150, key = hx + ',' + hy + ',' + blink;
+    if (key === f.last) return;
+    f.last = key;
+    const { g, k, row } = f, W = SHEET.cw, H = SHEET.ch;
+    const L = (col, dx, dy) => g.drawImage(sheet, col * W, row * H, W, H, dx * k, dy * k, W * k, H * k);
+    g.clearRect(0, 0, W * k, H * k);
+    L(0, 0, 0); L(1, hx, hy); if (blink) L(2, hx, hy); L(3, 0, 0);
+  };
+  const tick = now => { figs.forEach(f => live.has(f.c) && draw(f, now / 1000)); if (!still) requestAnimationFrame(tick); };
+  sheet.onload = () => { figs.forEach(f => draw(f, 0)); requestAnimationFrame(tick); };
+  sheet.src = 'img/cadre.png';
+
+  // Find a graduate: hides the others and any letter left empty.
+  const find = document.getElementById('find'), grads = [...document.querySelectorAll('#grads li')], groups = [...document.querySelectorAll('#grads section')];
+  const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '');
+  find.addEventListener('input', () => {
+    const q = fold(find.value).trim().split(/\s+/).filter(Boolean);
+    grads.forEach(li => { const t = fold(li.textContent), t2 = t.replace(/ /g, ''); li.hidden = !q.every(w => t.includes(w) || t2.includes(w)); });
+    groups.forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
+    document.getElementById('none').hidden = groups.some(s => !s.hidden);
+  });
 </script>
 </body>
 </html>
