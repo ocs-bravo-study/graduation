@@ -87,11 +87,11 @@
 
   /* Pixel cadre: one canvas per person, drawn from img/cadre.png (see the script) */
   canvas.px { display: block; width: 55px; height: 79px; image-rendering: pixelated; }
-  .formation { position: relative; width: 300px; max-width: 100%; height: 104px; margin: 30px auto 0; display: block; text-decoration: none; }
+  .formation { position: relative; width: min(340px, calc(100% + 28px)); height: 114px; margin: 30px 0 0 50%; transform: translateX(-50%); display: block; text-decoration: none; }
   .formation::after { content: ""; position: absolute; left: -8px; right: -8px; bottom: 2px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent); }
   .formation canvas { position: absolute; }
-  .formation .back { top: 0; left: calc((100% - 55px) * var(--i) / 5); }
-  .formation .front { top: 22px; left: calc((100% - 55px) * (var(--i) + .5) / 5); z-index: 1; }
+  .formation .back { top: 0; left: calc((100% - 55px) * var(--i) / 9); }
+  .formation .front { top: 32px; left: calc((100% - 55px) / 2 + (var(--i) - 1) * 46px); z-index: 1; }
   .cover .i7 { min-width: 0; }
   .formation-cap { margin: 12px 0 0; font-size: 10.5px; letter-spacing: .3em; }
 
@@ -244,17 +244,18 @@
     <p class="where i6"><span class="venue">Marshall Auditorium</span>Building 4<br>Fort Benning, Georgia</p>
     <div class="i7">
     <a class="formation" href="#cadre" aria-label="The cadre of Bravo Company">
-      <canvas class="px back" data-k="padilla" style="--i:0;--n:5"></canvas>
-      <canvas class="px back" data-k="campbell" style="--i:1;--n:6"></canvas>
-      <canvas class="px back" data-k="rager" style="--i:2;--n:7"></canvas>
-      <canvas class="px back" data-k="keith" style="--i:3;--n:8"></canvas>
-      <canvas class="px back" data-k="capps" style="--i:4;--n:9"></canvas>
-      <canvas class="px back" data-k="tyree" style="--i:5;--n:10"></canvas>
-      <canvas class="px front" data-k="hager" style="--i:0;--n:0"></canvas>
-      <canvas class="px front" data-k="shiu" style="--i:1;--n:1"></canvas>
-      <canvas class="px front" data-k="lux" style="--i:2;--n:2"></canvas>
-      <canvas class="px front" data-k="kuhns" style="--i:3;--n:3"></canvas>
-      <canvas class="px front" data-k="mckinley" style="--i:4;--n:4"></canvas>
+      <!-- back: 1st PLT | 2nd PLT | 3rd PLT; front: CO, 1SG, Senior Trainer -->
+      <canvas class="px back" data-k="hager" style="--i:0;--n:3"></canvas>
+      <canvas class="px back" data-k="padilla" style="--i:1;--n:4"></canvas>
+      <canvas class="px back" data-k="campbell" style="--i:2;--n:5"></canvas>
+      <canvas class="px back" data-k="shiu" style="--i:4;--n:6"></canvas>
+      <canvas class="px back" data-k="keith" style="--i:5;--n:7"></canvas>
+      <canvas class="px back" data-k="mckinley" style="--i:7;--n:8"></canvas>
+      <canvas class="px back" data-k="tyree" style="--i:8;--n:9"></canvas>
+      <canvas class="px back" data-k="capps" style="--i:9;--n:10"></canvas>
+      <canvas class="px front" data-k="lux" style="--i:0;--n:0"></canvas>
+      <canvas class="px front" data-k="kuhns" style="--i:1;--n:1"></canvas>
+      <canvas class="px front" data-k="rager" style="--i:2;--n:2"></canvas>
     </a>
     <p class="caps formation-cap">Your Cadre</p>
     </div>
