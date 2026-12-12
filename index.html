@@ -13,7 +13,6 @@
 <link rel="preload" href="fonts/LibreBaskerville-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PinyonScript.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/cadre.png" as="image">
 <script>document.documentElement.className = 'js';</script>
 <style>
   /* Fonts (SIL Open Font License, see fonts/OFL.txt) */
@@ -85,17 +84,8 @@
   .program a { display: block; text-decoration: none; padding: 8px 0; font: 500 16px/1.4 var(--caps); letter-spacing: .08em; color: var(--ink); }
   .program a i { display: block; font-style: normal; font-size: 11px; letter-spacing: .24em; color: var(--gold); margin-bottom: 2px; }
 
-  /* Pixel cadre: one canvas per person, drawn from img/cadre.png (see the script) */
-  canvas.px { display: block; width: 55px; height: 79px; image-rendering: pixelated; }
-  .formation { position: relative; width: min(340px, calc(100% + 28px)); height: 114px; margin: 30px 0 0 50%; transform: translateX(-50%); display: block; text-decoration: none; }
-  .formation::after { content: ""; position: absolute; left: -8px; right: -8px; bottom: 2px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent); }
-  .formation canvas { position: absolute; }
-  .formation .back { top: 0; left: calc((100% - 55px) * var(--i) / 9); }
-  .formation .front { top: 32px; left: calc((100% - 55px) / 2 + (var(--i) - 1) * 46px); z-index: 1; }
-  .cover .i7 { min-width: 0; }
-  .formation-cap { margin: 12px 0 0; font-size: 10.5px; letter-spacing: .3em; }
 
-  /* Cover intro: the emblem is stamped, "Graduation" is written in, the rest rises in turn, then the cadre fall in */
+  /* Cover intro: the emblem is stamped, "Graduation" is written in, the rest rises in turn */
   .js .cover.pending > :not(.corners) { opacity: 0; }
   .cover.play .i0 { animation: stamp 1.2s cubic-bezier(.2, .8, .2, 1) both; }
   .cover.play .i1, .cover.play .i3, .cover.play .i5, .cover.play .i6, .cover.play .i8 { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
@@ -105,9 +95,7 @@
   .cover.play .i4 { animation: draw .8s cubic-bezier(.2, .7, .2, 1) 1.65s both; }
   .cover.play .i5 { animation-delay: 1.85s; }
   .cover.play .i6 { animation-delay: 2.05s; }
-  .cover.play .i7 canvas { animation: fallin .42s steps(3, end) both; animation-delay: calc(2.4s + var(--n) * .11s); }
-  .cover.play .i8 { animation-delay: 3.5s; }
-  .cover.play .formation-cap { animation: rise .9s cubic-bezier(.2, .7, .2, 1) 3.4s both; }
+  .cover.play .i8 { animation-delay: 2.3s; }
   @keyframes stamp {
     0% { opacity: 0; transform: scale(1.14); filter: blur(6px) drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); }
     60% { opacity: 1; transform: scale(.98); filter: blur(0) drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); }
@@ -115,9 +103,6 @@
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes write { from { opacity: 1; clip-path: inset(-30% 100% -30% 0); } to { opacity: 1; clip-path: inset(-30% 0 -30% 0); } }
   @keyframes draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-  @keyframes fallin { 0% { opacity: 0; transform: translateY(-12px); } 1% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-  .js .cover.pending .i7 canvas, .js .cover.play .i7 canvas { opacity: 0; }
-  .cover.play .i7 { opacity: 1; }
 
   /* Cards rise into place as they scroll into view */
   .js section.card { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
@@ -151,20 +136,18 @@
   .oath .blank { display: inline-block; width: 4.2em; border-bottom: 1px solid var(--gold); transform: translateY(-.25em); }
   .oath .amen { display: block; margin-top: 22px; font: 600 15px/1.6 var(--caps); letter-spacing: .2em; color: var(--gold); }
 
-  /* Cadre: pixel figure over a name plate */
+  /* Cadre: name plates */
   .crew { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; }
-  .who { width: 96px; display: flex; flex-direction: column; align-items: center; }
-  .who canvas { margin-bottom: 8px; }
+  .who { width: min(96px, calc((100% - 12px) / 3)); display: flex; flex-direction: column; align-items: center; }
   .who .rk { font: 600 10.5px/1.4 var(--caps); letter-spacing: .2em; margin-right: -.2em; color: var(--gold); }
   .who .nm { font: 500 13.5px/1.35 var(--caps); letter-spacing: .04em; color: var(--ink); text-wrap: balance; }
-  .who.wide { width: auto; }
+  .who.wide, .who:only-child { width: auto; }
 
   /* Honors */
   .honors { list-style: none; margin: 0; padding: 0; }
   .honors li + li::before { content: ""; display: block; width: 5px; height: 5px; margin: 22px auto 24px; transform: rotate(45deg); background: var(--gold); opacity: .8; }
   .honors .award { display: block; font: 600 11px/1.6 var(--caps); letter-spacing: .24em; margin-right: -.24em; color: var(--gold); text-wrap: balance; }
   .honors .to { display: block; font: 600 18.5px/1.4 var(--caps); letter-spacing: .05em; color: var(--ink); margin-top: 6px; }
-  .honors canvas { margin: 10px auto 2px; }
   .council { list-style: none; margin: 0; padding: 0; }
   .council li { padding: 7px 0; }
   .council .role { display: block; font: 600 10.5px/1.5 var(--caps); letter-spacing: .24em; margin-right: -.24em; color: var(--gold); }
@@ -213,7 +196,6 @@
     html { scroll-behavior: auto; }
     .foil, .emblem { animation: none; }
     .js section.card { opacity: 1; transform: none; transition: none; }
-    .js .cover.play .i7 canvas { opacity: 1; animation: none; }
   }
 </style>
 </head>
@@ -242,23 +224,6 @@
     <div class="orn i4" aria-hidden="true"><i></i></div>
     <p class="when italic i5">Friday<br>the eighteenth of December<br>two thousand twenty-six<br>at half past eleven <span class="nw">in the morning</span></p>
     <p class="where i6"><span class="venue">Marshall Auditorium</span>Building 4<br>Fort Benning, Georgia</p>
-    <div class="i7">
-    <a class="formation" href="#cadre" aria-label="The cadre of Bravo Company">
-      <!-- back: 1st PLT | 2nd PLT | 3rd PLT; front: 1SG, CO (center), Senior Trainer -->
-      <canvas class="px back" data-k="hager" style="--i:0;--n:3"></canvas>
-      <canvas class="px back" data-k="padilla" style="--i:1;--n:4"></canvas>
-      <canvas class="px back" data-k="campbell" style="--i:2;--n:5"></canvas>
-      <canvas class="px back" data-k="shiu" style="--i:4;--n:6"></canvas>
-      <canvas class="px back" data-k="keith" style="--i:5;--n:7"></canvas>
-      <canvas class="px back" data-k="mckinley" style="--i:7;--n:8"></canvas>
-      <canvas class="px back" data-k="tyree" style="--i:8;--n:9"></canvas>
-      <canvas class="px back" data-k="capps" style="--i:9;--n:10"></canvas>
-      <canvas class="px front" data-k="kuhns" style="--i:0;--n:1"></canvas>
-      <canvas class="px front" data-k="lux" style="--i:1;--n:0"></canvas>
-      <canvas class="px front" data-k="rager" style="--i:2;--n:2"></canvas>
-    </a>
-    <p class="caps formation-cap">Your Cadre</p>
-    </div>
     <nav class="program i8" aria-label="Program">
       <p class="caps">The Program</p>
       <a href="#events"><i>I</i>Sequence of Events</a>
@@ -322,27 +287,27 @@
     <h2>Cadre</h2>
     <div class="orn" aria-hidden="true"><i></i></div>
     <h3 class="group">Company Commander</h3>
-    <div class="crew"><div class="who"><canvas class="px" data-k="lux"></canvas><span class="rk">CPT</span><span class="nm">Sabrina N. Lux</span></div></div>
+    <div class="crew"><div class="who"><span class="rk">CPT</span><span class="nm">Sabrina N. Lux</span></div></div>
     <h3 class="group">First Sergeant</h3>
-    <div class="crew"><div class="who"><canvas class="px" data-k="kuhns"></canvas><span class="rk">1SG</span><span class="nm">Alicia S. Kuhns</span></div></div>
+    <div class="crew"><div class="who"><span class="rk">1SG</span><span class="nm">Alicia S. Kuhns</span></div></div>
     <h3 class="group">Senior Trainer</h3>
-    <div class="crew"><div class="who"><canvas class="px" data-k="rager"></canvas><span class="rk">SFC</span><span class="nm">Astin Rogers</span></div></div>
+    <div class="crew"><div class="who"><span class="rk">SFC</span><span class="nm">Astin Rogers</span></div></div>
     <h3 class="group">First Platoon</h3>
     <div class="crew">
-      <div class="who"><canvas class="px" data-k="hager"></canvas><span class="rk">1LT</span><span class="nm">Jude Hagerman</span></div>
-      <div class="who"><canvas class="px" data-k="padilla"></canvas><span class="rk">SFC</span><span class="nm">Lester Padilla</span></div>
-      <div class="who"><canvas class="px" data-k="campbell"></canvas><span class="rk">SSG</span><span class="nm">Kevin Campbell</span></div>
+      <div class="who"><span class="rk">1LT</span><span class="nm">Jude Hagerman</span></div>
+      <div class="who"><span class="rk">SFC</span><span class="nm">Lester Padilla</span></div>
+      <div class="who"><span class="rk">SSG</span><span class="nm">Kevin Campbell</span></div>
     </div>
     <h3 class="group">Second Platoon</h3>
     <div class="crew">
-      <div class="who"><canvas class="px" data-k="shiu"></canvas><span class="rk">CPT</span><span class="nm">William Shiu</span></div>
-      <div class="who"><canvas class="px" data-k="keith"></canvas><span class="rk">SSG</span><span class="nm">Jacqueline Keith</span></div>
+      <div class="who"><span class="rk">CPT</span><span class="nm">William Shiu</span></div>
+      <div class="who"><span class="rk">SSG</span><span class="nm">Jacqueline Keith</span></div>
     </div>
     <h3 class="group">Third Platoon</h3>
     <div class="crew">
-      <div class="who"><canvas class="px" data-k="mckinley"></canvas><span class="rk">CPT</span><span class="nm">Deandre McKinley</span></div>
-      <div class="who"><canvas class="px" data-k="capps"></canvas><span class="rk">SSG</span><span class="nm">Aaron Capps</span></div>
-      <div class="who"><canvas class="px" data-k="tyree"></canvas><span class="rk">SSG</span><span class="nm">Joseph Tyree</span></div>
+      <div class="who"><span class="rk">CPT</span><span class="nm">Deandre McKinley</span></div>
+      <div class="who"><span class="rk">SSG</span><span class="nm">Aaron Capps</span></div>
+      <div class="who"><span class="rk">SSG</span><span class="nm">Joseph Tyree</span></div>
     </div>
     <h3 class="group">Training Technician</h3>
     <div class="crew"><div class="who wide"><span class="rk">Mr.</span><span class="nm">Jim Davis</span></div></div>
@@ -356,7 +321,7 @@
     <h2>Honors</h2>
     <div class="orn" aria-hidden="true"><i></i></div>
     <ul class="honors">
-      <li><span class="award">Cadre of the Cycle</span><canvas class="px" data-k="capps"></canvas><span class="to">SSG Aaron Capps</span></li>
+      <li><span class="award">Cadre of the Cycle</span><span class="to">SSG Aaron Capps</span></li>
       <li><span class="award">Distinguished Honor Graduate</span><span class="to">2LT Tahchee Lordet</span></li>
       <li><span class="award">Distinguished Leadership Graduate</span><span class="to">2LT Matthew Dillon</span></li>
       <li><span class="award">Hal &amp; Julia Moore Distinguished Character Award</span><span class="to">2LT Satorri Hines</span></li>
@@ -613,33 +578,6 @@
     });
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section.card').forEach(s => watch.observe(s));
-
-  // Pixel cadre (sprites from Pixel_Avatar/cadre.py): sheet columns = body, head, blink, arms in front; rows = person x look A/B.
-  // Each figure bobs its head and blinks now and then; only figures on screen are redrawn.
-  const SHEET = { cw: 55, ch: 79, keys: ['lux', 'kuhns', 'shiu', 'mckinley', 'hager', 'padilla', 'keith', 'capps', 'tyree', 'campbell', 'rager'] };
-  const BOB = [[0, 0], [1, 0], [1, 1], [1, 0], [0, 0], [-1, 0], [-1, 1], [-1, 0]];
-  const sheet = new Image(), figs = [], live = new Set();
-  const see = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
-  document.querySelectorAll('canvas.px').forEach((c, n) => {
-    const k = Math.max(1, Math.round(devicePixelRatio || 1));
-    c.width = SHEET.cw * k; c.height = SHEET.ch * k;
-    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-    figs.push({ c, g, k, row: SHEET.keys.indexOf(c.dataset.k) * 2, phase: n * 0.41, last: '' });
-    see.observe(c);
-  });
-  const draw = (f, t) => {
-    const [hx, hy] = still ? [0, 0] : BOB[Math.floor((t + f.phase) * 5) % 8];
-    const blink = !still && ((t + f.phase) * 1000) % 3700 < 150, key = hx + ',' + hy + ',' + blink;
-    if (key === f.last) return;
-    f.last = key;
-    const { g, k, row } = f, W = SHEET.cw, H = SHEET.ch;
-    const L = (col, dx, dy) => g.drawImage(sheet, col * W, row * H, W, H, dx * k, dy * k, W * k, H * k);
-    g.clearRect(0, 0, W * k, H * k);
-    L(0, 0, 0); L(1, hx, hy); if (blink) L(2, hx, hy); L(3, 0, 0);
-  };
-  const tick = now => { figs.forEach(f => live.has(f.c) && draw(f, now / 1000)); if (!still) requestAnimationFrame(tick); };
-  sheet.onload = () => { figs.forEach(f => draw(f, 0)); requestAnimationFrame(tick); };
-  sheet.src = 'img/cadre.png';
 
   // Find a graduate: hides the others and any letter left empty.
   const find = document.getElementById('find'), grads = [...document.querySelectorAll('#grads li')], groups = [...document.querySelectorAll('#grads section')];
